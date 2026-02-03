@@ -9,12 +9,15 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class SkillResource extends JsonResource
 {
-    protected ?array $stats;
+    protected ?array $stats = null;
 
-    public function __construct($resource, ?array $stats = null)
+    /**
+     * Set stats for detailed skill view.
+     */
+    public function withStats(array $stats): self
     {
-        parent::__construct($resource);
         $this->stats = $stats;
+        return $this;
     }
 
     public function toArray(Request $request): array

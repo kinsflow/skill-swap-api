@@ -13,7 +13,7 @@ class UserSkillResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'type' => 'user_skill',
+            'type' => $this->type->value,
             'attributes' => [
                 'skill' => $this->when($this->relationLoaded('skill'), [
                     'id' => $this->skill?->id,

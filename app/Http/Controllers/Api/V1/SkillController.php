@@ -60,7 +60,7 @@ class SkillController extends Controller
         ];
 
         return response()->json([
-            'data' => new SkillResource($skill, $stats),
+            'data' => (new SkillResource($skill))->withStats($stats),
         ]);
     }
 
